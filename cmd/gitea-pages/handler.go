@@ -79,9 +79,9 @@ func (app *App) fetchFile(ctx context.Context, owner, repo, filePath string) ([]
 	}
 
 	// The media endpoint resolves LFS pointers, the raw one returns them as is.
-	fileURL := fmt.Sprintf("%s/repos/%s/%s/media/%s?ref=%s", app.apiURL,
-		url.PathEscape(owner), url.PathEscape(repo), escaped,
-		url.QueryEscape(app.config.PagesBranch))
+	fileURL := fmt.Sprintf("%s/repos/%s/%s/media/%s/%s", app.apiURL,
+		url.PathEscape(owner), url.PathEscape(repo), url.PathEscape(app.config.PagesBranch),
+		escaped)
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, fileURL, http.NoBody) //nolint:gosec // G704
 	if err != nil {
